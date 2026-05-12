@@ -2,18 +2,12 @@
 
 #include <vector>
 #include <complex>
-
-using namespace std;
+#include <cstdint>
 
 class QAMModulator {
 public:
     QAMModulator(int order);
-    vector<complex<double>>
-    modulate(const vector<int>& bits);
-
+    std::vector<std::complex<double>> modulate(const std::vector<uint8_t>& bits);
 private:
     int M;
-    int bitsPerSymbol;
-
-    complex<double> mapBitsToSymbol(const vector<int>& bits);
 };

@@ -2,19 +2,12 @@
 
 #include <vector>
 #include <complex>
-
-using namespace std;
+#include <cstdint>
 
 class QAMDemodulator {
 public:
     QAMDemodulator(int order);
-    vector<int>
-    demodulate(const vector<complex<double>>& symbols);
-
+    std::vector<uint8_t> demodulate( const std::vector<std::complex<double>>& symbols);
 private:
     int M;
-    int bitsPerSymbol;
-
-    vector<complex<double>> constellation;
-    vector<vector<int>> bitMapping;
 };
