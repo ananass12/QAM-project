@@ -32,6 +32,8 @@ int main(){
         return 1;
     }
 
+    int modulation_order = log2(M);
+
     int numBits = 100002;
 
     std::vector<uint8_t> bits(numBits);
@@ -42,8 +44,8 @@ int main(){
 
     std::vector<double> noiseLevels = {0.001, 0.003, 0.01, 0.025, 0.05, 0.075, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0};
 
-    QAMModulator modulator(M);
-    QAMDemodulator demodulator(M);
+    QAMModulator modulator(modulation_order);
+    QAMDemodulator demodulator(modulation_order);
 
     std::string fileName;
 

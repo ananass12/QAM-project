@@ -14,13 +14,13 @@ std::vector<uint8_t> QAMDemodulator::demodulate(const std::vector<std::complex<d
     std::vector<uint8_t> bits;
 
     switch(M){
-        case 4: 
+        case 2: 
             for (auto s : symbols){
                 bits.push_back(s.real() < 0);
                 bits.push_back(s.imag() < 0);
             }
             break;
-        case 16:  
+        case 4:  
             for (auto s : symbols){
                 double r = s.real() * sqrt(10);
                 double im = s.imag() * sqrt(10);
@@ -30,7 +30,7 @@ std::vector<uint8_t> QAMDemodulator::demodulate(const std::vector<std::complex<d
                 bits.push_back(abs(im) > 2);
             }
             break;
-        case 64: 
+        case 6: 
             for (auto s : symbols){
                 double r = s.real() * sqrt(42);
                 double im = s.imag() * sqrt(42);
